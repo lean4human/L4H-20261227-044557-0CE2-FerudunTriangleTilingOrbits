@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "equilateral triangle of side n",
+      "id": "board",
+      "lean_fragment": "x 0 + x 1 + x 2 = 3 * (n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "polyiamonds",
+      "id": "connected",
+      "lean_fragment": "s.card = n ∧ ferudunConnected s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rotation, reflection and translation of the grid",
+      "id": "congruent",
+      "lean_fragment": "s.image (fun x i => e * x (σ i) + 3 * b i) = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n congruent polyiamonds",
+      "id": "count",
+      "lean_fragment": "u.card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tile an equilateral triangle",
+      "id": "cover",
+      "lean_fragment": "ferudunCell n x ↔ ∃ s ∈ u, x ∈ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tile an equilateral triangle",
+      "id": "disjoint",
+      "lean_fragment": "∀ x ∈ s, x ∈ t → s = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "up to rotation and reflection of the triangle",
+      "id": "orbit",
+      "lean_fragment": "∀ u, ferudunTiling n u → ∃ v ∈ r, ∃ σ, ferudunAct σ v = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "unique",
+      "lean_fragment": "∀ σ, ferudunAct σ u = v → u = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,0,1,1,0,0,0,0,1,0,0,128,0,0,0,1,0,0,0,0,0,0,0,141,1,0,476239,0,0,0,",
+      "id": "data",
+      "lean_fragment": "1,0,1,1,0,0,0,0,1,0,0,128,0,0,0,1,0,0,0,0,0,0,0,141,1,0,476239,0,0,0,0,0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0,0",
+      "id": "end",
+      "lean_fragment": "i < 32",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-02e1648958e63de277ee7484381ee5167bfb6c8e",
+  "reading": {
+    "en": {
+      "contribution": "The table records every size through thirty-two. The jump from one class at side twenty-five to hundreds of thousands at twenty-seven tests an enumeration across many shapes.",
+      "credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions.",
+      "motivation": "The two pinwheels of side three look different on a fixed board. Turning the board over identifies them. How many distinct designs remain at other sizes?",
+      "statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nLet $a(n)$ count tilings up to the six symmetries of the entire triangle. The first $32$ counts are as follows.\n$(a(1),\\ldots,a(8))=(1,0,1,1,0,0,0,0)$  \n$(a(9),\\ldots,a(16))=(1,0,0,128,0,0,0,1)$  \n$(a(17),\\ldots,a(24))=(0,0,0,0,0,0,0,141)$  \n$(a(25),\\ldots,a(32))=(1,0,476239,0,0,0,0,0)$",
+      "title": "Counts of congruent polyiamond tilings of a triangle up to symmetry"
+    },
+    "zh": {
+      "contribution": "这张表覆盖前面三十二个边长。从边长二十五时的一类到二十七时的数十万类，计数需要涵盖许多不同形状。",
+      "credit": "Alper Ferudun 给出了两种计数约定下的数据、图例及枚举程序。",
+      "motivation": "边长为三时，两种风车形铺法在固定的三角形上不同，翻转大三角形后却会重合。其他边长各有多少种不同的图案？",
+      "statement": "在单位三角格中，对整数 $n\\ge1$ 取边长为 $n$ 的正三角形。把它的 $n^2$ 个单位三角形分成 $n$ 块不编号的拼块，每块含 $n$ 格，块内任意两格能沿共用整条边的格子相连。任意一块都能通过保持整个三角格的平移、旋转、反射或其复合移到另一块上。\n\n把经大三角形的六种对称变换能互相得到的铺法视为同一种。设 $a(n)$ 为所得种数。前 $32$ 项如下。\n$(a(1),\\ldots,a(8))=(1,0,1,1,0,0,0,0)$  \n$(a(9),\\ldots,a(16))=(1,0,0,128,0,0,0,1)$  \n$(a(17),\\ldots,a(24))=(0,0,0,0,0,0,0,141)$  \n$(a(25),\\ldots,a(32))=(1,0,476239,0,0,0,0,0)$",
+      "title": "按整体对称合并的正三角形全等拼块铺法计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-044557-0CE2-FerudunTriangleTilingOrbits",
+  "review_scope": {
+    "boundary_cases": "Both endpoints are included. A zero counts an empty set of tilings. The one-cell board has one class.",
+    "correspondence": {
+      "conclusion": "A finite set of representatives has exactly the indicated size. No two different representatives are related by a coordinate permutation and their images exhaust all tilings. The first list index is zero and the last is thirty-one. The bound keeps the default out of use.",
+      "correspondence": "The three coordinates are the barycentric coordinates of a cell centre in the large triangle multiplied by three times its side length. Positive triples with common residue one or two encode the two cell orientations. Neighbouring centres differ by a permutation of a vector with components one, one and negative two, or its negative. This is precisely squared length six in these coordinates. Every nonempty proper subset of a piece must have an adjacent cell across the cut. A common sign and one permutation yield the twelve linear grid symmetries. The added triple is divisible by three coordinatewise. Since the nonempty image also has coordinate sum three times the side, this permits exactly the translations of the lattice in its affine plane. Finite sets of pieces omit labels, and the two final conditions require coverage and disjointness. A finite set of representatives has exactly the indicated size. No two different representatives are related by a coordinate permutation and their images exhaust all tilings. The first list index is zero and the last is thirty-one. The bound keeps the default out of use.",
+      "definitions": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+      "hypotheses": "Each side from one through thirty-two.",
+      "reviewer": "site-review-Dc8ZTeDmqTcXZWEoe9qwrqihWggyjMC5qM3o5o6fcdA",
+      "scope": "Both endpoints are included. A zero counts an empty set of tilings. The one-cell board has one class.",
+      "source_statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nLet $a(n)$ count tilings up to the six symmetries of the entire triangle. The first $32$ counts are as follows.\n$(a(1),\\ldots,a(8))=(1,0,1,1,0,0,0,0)$  \n$(a(9),\\ldots,a(16))=(1,0,0,128,0,0,0,1)$  \n$(a(17),\\ldots,a(24))=(0,0,0,0,0,0,0,141)$  \n$(a(25),\\ldots,a(32))=(1,0,476239,0,0,0,0,0)$"
+    },
+    "dependencies": "Finite sets of cells, permutations of three coordinates, integer arithmetic and symmetries of the triangular grid.",
+    "domains": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+    "nonvacuity": "The single cell gives a tiling at side one.",
+    "preparer": "site-publication-02e1648958e63de277ee7484381ee5167bfb6c8e",
+    "reviewer": "site-review-Dc8ZTeDmqTcXZWEoe9qwrqihWggyjMC5qM3o5o6fcdA",
+    "source_sha256": "086ea08acd31ed6c1875013a27642094f636a54b92fb7a58ebb493151631fdb2",
+    "target_digest": "269d63ef4a5644e11c7b9d81cdbb8a7d97328998007d8f4730d93adca63dad95"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alper Ferudun"
+    ],
+    "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines two to five, printed data and counting convention. The offset appears on line twenty-three.",
+    "path": "README.md",
+    "prior_credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions.",
+    "revision": "02e1648958e63de277ee7484381ee5167bfb6c8e",
+    "sha256": "086ea08acd31ed6c1875013a27642094f636a54b92fb7a58ebb493151631fdb2"
+  },
+  "source_digest": "086ea08acd31ed6c1875013a27642094f636a54b92fb7a58ebb493151631fdb2",
+  "sources": {
+    "README.md": {
+      "sha256": "086ea08acd31ed6c1875013a27642094f636a54b92fb7a58ebb493151631fdb2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Image\nimport Mathlib.Data.Fintype.Pi\n\ndef ferudunCell (n : ℕ) (x : Fin 3 → ℤ) : Prop :=\n  x 0 + x 1 + x 2 = 3 * (n : ℤ) ∧\n  (∃ r : ℤ, (r = 1 ∨ r = 2) ∧ ∀ i, 0 < x i ∧ x i % 3 = r)\n\ndef ferudunAdjacent (x y : Fin 3 → ℤ) : Prop :=\n  (x 0 - y 0)^2 + (x 1 - y 1)^2 + (x 2 - y 2)^2 = 6\n\ndef ferudunConnected (s : Finset (Fin 3 → ℤ)) : Prop :=\n  s.Nonempty ∧ ∀ t : Finset (Fin 3 → ℤ), t ⊆ s → t.Nonempty → t ≠ s →\n    ∃ x ∈ t, ∃ y ∈ s, y ∉ t ∧ ferudunAdjacent x y\n\ndef ferudunCongruent (s t : Finset (Fin 3 → ℤ)) : Prop :=\n  ∃ (σ : Equiv.Perm (Fin 3)) (e : ℤ) (b : Fin 3 → ℤ),\n    (e = 1 ∨ e = -1) ∧\n    s.image (fun x i => e * x (σ i) + 3 * b i) = t\n\ndef ferudunTiling (n : ℕ) (u : Finset (Finset (Fin 3 → ℤ))) : Prop :=\n  u.card = n ∧\n  (∀ s ∈ u, s.card = n ∧ ferudunConnected s) ∧\n  (∀ s ∈ u, ∀ t ∈ u, ferudunCongruent s t) ∧\n  (∀ x, ferudunCell n x ↔ ∃ s ∈ u, x ∈ s) ∧\n  (∀ s ∈ u, ∀ t ∈ u, ∀ x ∈ s, x ∈ t → s = t)\n\ndef ferudunAct (σ : Equiv.Perm (Fin 3)) (u : Finset (Finset (Fin 3 → ℤ))) :\n    Finset (Finset (Fin 3 → ℤ)) :=\n  u.image (fun s => s.image (fun x i => x (σ i)))\n\ndef ferudunOrbits (n m : ℕ) : Prop :=\n  ∃ r : Finset (Finset (Finset (Fin 3 → ℤ))), r.card = m ∧\n    (∀ u ∈ r, ferudunTiling n u) ∧\n    (∀ u ∈ r, ∀ v ∈ r, ∀ σ, ferudunAct σ u = v → u = v) ∧\n    (∀ u, ferudunTiling n u → ∃ v ∈ r, ∃ σ, ferudunAct σ v = u)\n\ndef wishpool_target_prop : Prop :=\n  ∀ i : ℕ, i < 32 →\n    ferudunOrbits (i + 1)\n      (([1,0,1,1,0,0,0,0,1,0,0,128,0,0,0,1,0,0,0,0,0,0,0,141,1,0,476239,0,0,0,0,0] : List ℕ).getD i 0)\n",
+    "state": "preparing",
+    "target_digest": "269d63ef4a5644e11c7b9d81cdbb8a7d97328998007d8f4730d93adca63dad95"
+  },
+  "target_id": "proposition"
+}

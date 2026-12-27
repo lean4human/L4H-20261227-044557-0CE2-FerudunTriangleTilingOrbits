@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "269d63ef4a5644e11c7b9d81cdbb8a7d97328998007d8f4730d93adca63dad95",
-      "source": {
-        "revision": "02e1648958e63de277ee7484381ee5167bfb6c8e",
-        "path": "README.md",
-        "sha256": "086ea08acd31ed6c1875013a27642094f636a54b92fb7a58ebb493151631fdb2",
-        "authors": [
-          "Alper Ferudun"
-        ],
-        "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines two to five, printed data and counting convention. The offset appears on line twenty-three.",
-        "prior_credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nLet $a(n)$ count tilings up to the six symmetries of the entire triangle. The first $32$ counts are as follows.\n$(a(1),\\ldots,a(8))=(1,0,1,1,0,0,0,0)$  \n$(a(9),\\ldots,a(16))=(1,0,0,128,0,0,0,1)$  \n$(a(17),\\ldots,a(24))=(0,0,0,0,0,0,0,141)$  \n$(a(25),\\ldots,a(32))=(1,0,476239,0,0,0,0,0)$",
@@ -35,7 +23,43 @@
           "title": "按整体对称合并的正三角形全等拼块铺法计数",
           "value": "这张表覆盖前面三十二个边长。从边长二十五时的一类到二十七时的数十万类，计数需要涵盖许多不同形状。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both endpoints are included. A zero counts an empty set of tilings. The one-cell board has one class.",
+        "correspondence": {
+          "conclusion": "A finite set of representatives has exactly the indicated size. No two different representatives are related by a coordinate permutation and their images exhaust all tilings. The first list index is zero and the last is thirty-one. The bound keeps the default out of use.",
+          "correspondence": "The three coordinates are the barycentric coordinates of a cell centre in the large triangle multiplied by three times its side length. Positive triples with common residue one or two encode the two cell orientations. Neighbouring centres differ by a permutation of a vector with components one, one and negative two, or its negative. This is precisely squared length six in these coordinates. Every nonempty proper subset of a piece must have an adjacent cell across the cut. A common sign and one permutation yield the twelve linear grid symmetries. The added triple is divisible by three coordinatewise. Since the nonempty image also has coordinate sum three times the side, this permits exactly the translations of the lattice in its affine plane. Finite sets of pieces omit labels, and the two final conditions require coverage and disjointness. A finite set of representatives has exactly the indicated size. No two different representatives are related by a coordinate permutation and their images exhaust all tilings. The first list index is zero and the last is thirty-one. The bound keeps the default out of use.",
+          "definitions": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+          "hypotheses": "Each side from one through thirty-two.",
+          "reviewer": "site-review-Dc8ZTeDmqTcXZWEoe9qwrqihWggyjMC5qM3o5o6fcdA",
+          "scope": "Both endpoints are included. A zero counts an empty set of tilings. The one-cell board has one class.",
+          "source_statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nLet $a(n)$ count tilings up to the six symmetries of the entire triangle. The first $32$ counts are as follows.\n$(a(1),\\ldots,a(8))=(1,0,1,1,0,0,0,0)$  \n$(a(9),\\ldots,a(16))=(1,0,0,128,0,0,0,1)$  \n$(a(17),\\ldots,a(24))=(0,0,0,0,0,0,0,141)$  \n$(a(25),\\ldots,a(32))=(1,0,476239,0,0,0,0,0)$"
+        },
+        "dependencies": "Finite sets of cells, permutations of three coordinates, integer arithmetic and symmetries of the triangular grid.",
+        "domains": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+        "evidence": {
+          "audit_sha256": "72625f35bf4930e7b88e9a30b2013ec22dc079ba361810d40a8c0d11bfcac176",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a1b2ee5489267fb6f914ae4f07ce56820e3b9876ed461b205be48cabe73a4ef"
+        },
+        "nonvacuity": "The single cell gives a tiling at side one.",
+        "preparer": "site-publication-02e1648958e63de277ee7484381ee5167bfb6c8e",
+        "reviewer": "site-review-Dc8ZTeDmqTcXZWEoe9qwrqihWggyjMC5qM3o5o6fcdA",
+        "source_sha256": "086ea08acd31ed6c1875013a27642094f636a54b92fb7a58ebb493151631fdb2",
+        "target_digest": "269d63ef4a5644e11c7b9d81cdbb8a7d97328998007d8f4730d93adca63dad95"
+      },
+      "source": {
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines two to five, printed data and counting convention. The offset appears on line twenty-three.",
+        "path": "README.md",
+        "prior_credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions.",
+        "revision": "02e1648958e63de277ee7484381ee5167bfb6c8e",
+        "sha256": "086ea08acd31ed6c1875013a27642094f636a54b92fb7a58ebb493151631fdb2"
+      },
+      "state": "ready",
+      "target_digest": "269d63ef4a5644e11c7b9d81cdbb8a7d97328998007d8f4730d93adca63dad95"
     }
   }
 }
